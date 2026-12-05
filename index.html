@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verdibok - the books keep themselves</title>
+<meta name="description" content="Verdibok reads every receipt, books what it is sure of, asks about the rest and keeps a ledger built to follow Swedish law. With Eva, an AI assistant for your books, on your own laptop or server.">
+<meta name="theme-color" content="#0c1210">
+<meta property="og:title" content="Verdibok - the books keep themselves">
+<meta property="og:description" content="Receipts read in about half a second, a hash-chained BAS ledger, moms, invoices and year-end, and Eva, an AI assistant who answers in Swedish or English.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232f5d50'/%3E%3Cpath d='M11 19.5c6.4-2.4 13.2-1.7 19 2.8l1.2 25.2c-5.9-3.8-12.7-4.6-19.2-2.4z' fill='white'/%3E%3Cpath d='M53 19.5c-6.4-2.4-13.2-1.7-19 2.8l-1.2 25.2c5.9-3.8 12.7-4.6 19.2-2.4z' fill='white' fill-opacity='.74'/%3E%3Cpath d='M34.6 21.2c1.1-6.3 6-10.2 12.8-10.7.3 6.8-4.8 11.2-12.8 10.7z' fill='%23b8e0a0'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="15" fill="#2f5d50"/>
+    <path d="M11 19.5c6.4-2.4 13.2-1.7 19 2.8l1.2 25.2c-5.9-3.8-12.7-4.6-19.2-2.4z" fill="#fff"/>
+    <path d="M53 19.5c-6.4-2.4-13.2-1.7-19 2.8l-1.2 25.2c5.9-3.8 12.7-4.6 19.2-2.4z" fill="#fff" fill-opacity=".74"/>
+    <path d="M34.6 21.2c1.1-6.3 6-10.2 12.8-10.7.3 6.8-4.8 11.2-12.8 10.7z" fill="#b8e0a0"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.5a12 12 0 0 0 6.3 6.3l1.5-2 4.1 1.4v2.6a2.1 2.1 0 0 1-2.3 2.1A16.6 16.6 0 0 1 4.5 5.8 2.1 2.1 0 0 1 6.6 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Verdibok home">
+      <svg class="brand-mark"><use href="#logo"/></svg>
+      <span>Verdibok</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#autopilot">Autopilot</a>
+      <a href="#eva">Eva</a>
+      <a href="#platform">Platform</a>
+      <a href="#trust">Security</a>
+      <a href="#sweden">Swedish law</a>
+    </nav>
+    <a class="btn btn-small btn-leaf" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero dark" id="top">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="gridlines" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1 >The books<br><span class="shine">keep themselves.</span></h1>
+      <p class="lede">Verdibok reads every receipt, books what it is sure of and asks you about the rest. Its ledger is built to follow Bokföringslagen, and Eva, your AI accounting assistant, answers in Swedish or English. It runs on your own laptop or server, and with a local AI model nothing has to leave it.</p>
+      <div class="cta-row">
+        <a class="btn btn-leaf" href="#contact">Get in touch</a>
+        <a class="btn btn-ghost" href="#autopilot">See it work <svg class="i" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+      </div>
+      <p class="hero-note">Questions? Call <a href="tel:+46763121500">+46 76 312 15 00</a></p>
+      <p class="hero-fine">The animation shows fictional example data.</p>
+    </div>
+
+    <div class="hero-stage" aria-label="Animation: a receipt is read and booked automatically" role="img">
+      <div class="receipt" id="receipt">
+        <div class="scanbeam"></div>
+        <div class="r-head" data-f="supplier">Exempelgrönt AB</div>
+        <div class="r-sub">Org.nr 55XXXX-XXXX &middot; Kassa 2</div>
+        <div class="r-rule"></div>
+        <div class="r-lines" id="r-lines"></div>
+        <div class="r-rule"></div>
+        <div class="r-row r-total" data-f="total"><span>TOTALT</span><span id="r-total">1 248,00</span></div>
+        <div class="r-row" data-f="vat"><span id="r-vatlabel">Moms 12 %</span><span id="r-vat">133,71</span></div>
+        <div class="r-row r-small" data-f="date"><span>Datum</span><span id="r-date">2026-11-28 14:02</span></div>
+        <div class="r-row r-small"><span>Kort</span><span>**** 4417</span></div>
+      </div>
+
+      <div class="chips" id="chips" aria-hidden="true"></div>
+
+      <div class="ledger glass" id="ledger">
+        <div class="l-top">
+          <span class="l-title">Verification <b id="l-ver">A-142</b></span>
+          <span class="l-status" id="l-status"><span class="spinner"></span> Reading</span>
+        </div>
+        <div class="l-grid l-head"><span>Account</span><span>Debit</span><span>Credit</span></div>
+        <div id="l-rows"></div>
+        <div class="l-foot">
+          <span class="conf"><span class="conf-bar"><i id="conf-fill"></i></span> <span id="conf-num">0.00</span> confidence</span>
+          <span class="hash" id="l-hash">#9f3a&hellip;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <dl class="proof io">
+      <div><dt>Real receipts read fully right by code alone<sup><a href="#n1">1</a></sup></dt><dd>34 of 35</dd></div>
+      <div><dt>Time to read one, on your own machine<sup><a href="#n1">1</a></sup></dt><dd>about 0.5 s</dd></div>
+      <div><dt>Posted verifications locked and hash-chained</dt><dd>every one</dd></div>
+      <div><dt>Languages Eva answers in</dt><dd>sv, en</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- AUTOPILOT -->
+<section class="paper" id="autopilot">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Drop it in. <span class="muted">It is booked before you look up.</span></h2>
+      <p class="sub">Photos, PDFs, e-mails and HTML receipts. Verdibok archives the original, reads it, decides the VAT and the accounts with rules you can audit, and posts what it is sure of.</p>
+    </div>
+
+    <div class="story">
+      <ol class="steps">
+        <li class="step" data-step="0">
+          <h3>Drop it in, any way you like</h3>
+          <p>The web app, the phone camera, a watched folder, an IMAP mailbox, the CLI, or just hand it to Eva. JPG, PNG, HEIC, PDF, .eml and HTML all work.</p>
+        </li>
+        <li class="step" data-step="1">
+          <h3>Read on your own machine</h3>
+          <p>On-device OCR rebuilds the lines, finds the total by a weighted vote over every place it appears and checks the VAT table arithmetically. A misread cell is rebuilt from the other numbers.</p>
+        </li>
+        <li class="step" data-step="2">
+          <h3>Rules decide, not guesses</h3>
+          <p>The AI reads. Python code decides the VAT treatment and the BAS accounts, so the same receipt is always booked the same way, and every decision can be explained.</p>
+        </li>
+        <li class="step" data-step="3">
+          <h3>Booked, or asked</h3>
+          <p>Confident proposals post on their own. The rest wait in review with the question already worded. Every original is stored read-only with its SHA-256 fingerprint.</p>
+        </li>
+      </ol>
+
+      <div class="story-stage" aria-hidden="true">
+        <div class="panel glass-light" data-panel="0">
+          <div class="drop">
+            <div class="drop-zone"><span class="drop-plus"><svg><use href="#plus"/></svg></span><span>Drop receipts here</span></div>
+            <div class="file f1"><b>JPG</b>kvitto_grossist.jpg</div>
+            <div class="file f2"><b>PDF</b>faktura_1002.pdf</div>
+            <div class="file f3"><b>EML</b>Order confirmation</div>
+            <div class="file f4"><b>HEIC</b>IMG_4417.heic</div>
+          </div>
+        </div>
+        <div class="panel glass-light" data-panel="1">
+          <div class="ocr">
+            <div class="ocr-line"><span class="box">Exempelgrossisten AB</span></div>
+            <div class="ocr-line"><span class="box">Org.nr 55XXXX-XXXX</span> <em>check digit ok</em></div>
+            <div class="ocr-line dim"><span class="box">Kockkniv 21 cm</span><span class="box">1 450,00</span></div>
+            <div class="ocr-line dim"><span class="box">Skärbräda ek</span><span class="box">2 000,00</span></div>
+            <div class="ocr-line"><span class="box hot">Att betala 3 450,00</span> <em>3 votes</em></div>
+            <div class="ocr-line"><span class="box hot">Moms 25 % 690,00</span> <em>3 450 &minus; 2 760 = 690 <svg class="i"><use href="#check"/></svg></em></div>
+          </div>
+        </div>
+        <div class="panel glass-light" data-panel="2">
+          <div class="rules">
+            <div class="rule"><span class="if">if</span> supplier sells kitchen equipment <span class="then">5410 Förbrukningsinventarier</span></div>
+            <div class="rule"><span class="if">if</span> VAT 25 % and Swedish org.nr <span class="then">2641 Ingående moms</span></div>
+            <div class="rule"><span class="if">if</span> paid with company card **** 4417 <span class="then">1930 Företagskonto</span></div>
+            <div class="rule muted-rule"><span class="if">else</span> another card <span class="then">2893 owner's outlay</span></div>
+          </div>
+        </div>
+        <div class="panel glass-light" data-panel="3">
+          <div class="booked">
+            <div class="booked-badge"><svg><use href="#check"/></svg></div>
+            <p class="booked-title">Booked automatically</p>
+            <div class="mini-ledger">
+              <div><span>5410 Förbrukningsinventarier</span><span>2 760,00</span><span></span></div>
+              <div><span>2641 Ingående moms</span><span>690,00</span><span></span></div>
+              <div><span>1930 Företagskonto</span><span></span><span>3 450,00</span></div>
+            </div>
+            <p class="sha">original sha256 e3b0c442&hellip;b855 &middot; read-only</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVA -->
+<section class="dark eva" id="eva">
+  <div class="aurora soft" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap eva-grid">
+    <div class="eva-copy">
+      <h2>An AI assistant who never sleeps, <span class="shine">and shows her work.</span></h2>
+      <p class="sub">Eva is an AI assistant for your books. Ask in English or Swedish: she works through the same tools as the app, cross-checks key numbers and logs every change she makes. Use the AI service you prefer or a model that runs on your own machine.</p>
+      <ul class="ticks">
+        <li><svg><use href="#check"/></svg>A morning briefing computed from the books, at no AI cost</li>
+        <li><svg><use href="#check"/></svg>Cash forecast, tax projection and dividend room under ABL and 3:12</li>
+        <li><svg><use href="#check"/></svg>A books doctor that finds double bookings and explains every bank difference</li>
+        <li><svg><use href="#check"/></svg>A notebook of the facts you teach her, and a deep mode for hard questions</li>
+      </ul>
+      <p class="fine">Eva is an AI. Her answers can be wrong, so check important figures, and she does not give legal or tax advice. The conversation and its figures are fictional examples.</p>
+    </div>
+
+    <div class="chat glass" id="chat" aria-label="Example conversation with Eva">
+      <div class="chat-top">
+        <span class="eva-avatar">E</span>
+        <div><b>Eva</b><small>AI assistant &middot; online</small></div>
+      </div>
+      <div class="chat-body" id="chat-body"></div>
+      <div class="chat-input"><span id="chat-typing">Ask Eva anything about the books&hellip;</span><span class="send"><svg><use href="#arrow-up"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM BENTO -->
+<section class="paper" id="platform">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Everything from the receipt <span class="muted">to the annual report.</span></h2>
+    </div>
+
+    <div class="bento">
+      <article class="card c-wide io" id="chain-card">
+        <div class="card-copy">
+          <h3>A ledger that cannot be rewritten</h3>
+          <p>BAS 2026 accounts, amounts in whole öre, gap-free numbering. Posted verifications are locked by the database and chained by hash. A correction is a full reversal, never an edit.</p>
+        </div>
+        <div class="chain" aria-hidden="true">
+          <div class="block"><b>A-139</b><span>#71c0&hellip;</span></div>
+          <div class="link"></div>
+          <div class="block"><b>A-140</b><span>#a4e2&hellip;</span></div>
+          <div class="link"></div>
+          <div class="block"><b>A-141</b><span>#0d9b&hellip;</span></div>
+          <div class="link"></div>
+          <div class="block new"><b>A-142</b><span>#9f3a&hellip;</span></div>
+        </div>
+      </article>
+
+      <article class="card c-tall io">
+        <div class="card-copy">
+          <h3>Invoices your customers enjoy paying</h3>
+          <p>Bilingual, checked against what ML 17 kap requires an invoice to carry, with a Bankgiro OCR number and a payment QR code. Sent from your own e-mail, with the exact PDF that was sent kept on file.</p>
+        </div>
+        <div class="invoice" aria-hidden="true">
+          <div class="inv-top"><span class="inv-logo"></span><span>FAKTURA <small>Invoice</small> 1002</span></div>
+          <div class="inv-pay">
+            <div><small>Att betala</small><b>9 750 kr</b></div>
+            <div><small>Förfallodag</small><b>2026-12-31</b></div>
+            <div class="qr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="inv-line"><span>Catering, 32 guests</span><span>7 800,00</span></div>
+          <div class="inv-line"><span>Moms 25 %</span><span>1 950,00</span></div>
+          <div class="inv-sent"><svg><use href="#check"/></svg> Sent &middot; PDF archived</div>
+        </div>
+      </article>
+
+      <article class="card io">
+        <div class="card-copy">
+          <h3>Bank, matched</h3>
+          <p>CSV from Swedish banks or camt.053/054. Lines match to verifications, invoices by OCR, receipts and rules, then reconcile to the statement.</p>
+        </div>
+        <div class="match" aria-hidden="true">
+          <div class="m-row"><span>SWISH 1234</span><span class="m-dot"></span><span>Faktura 1002</span></div>
+          <div class="m-row"><span>BANKGIRO IN</span><span class="m-dot"></span><span>A-141</span></div>
+          <div class="m-row"><span>KORTKÖP 4417</span><span class="m-dot"></span><span>A-142</span></div>
+        </div>
+      </article>
+
+      <article class="card io">
+        <div class="card-copy">
+          <h3>Moms in minutes</h3>
+          <p>Box values from the account map, plausibility checks, the settlement entry and an eSKD file ready for Skatteverket. The period locks after filing.</p>
+        </div>
+        <div class="boxes" aria-hidden="true">
+          <div><small>05</small><b>184 200</b></div>
+          <div><small>10</small><b>46 050</b></div>
+          <div><small>48</small><b>27 630</b></div>
+          <div class="hl"><small>49</small><b>18 420</b></div>
+        </div>
+      </article>
+
+      <article class="card io">
+        <div class="card-copy">
+          <h3>Year-end, handled</h3>
+          <p>A checklist, the tax computation, periodiseringsfond, closing entries, a draft K2 årsredovisning, stämma minutes and SIE4.</p>
+        </div>
+        <ul class="yearend" aria-hidden="true">
+          <li><svg><use href="#check"/></svg>Tax computation</li>
+          <li><svg><use href="#check"/></svg>Periodiseringsfond</li>
+          <li><svg><use href="#check"/></svg>Closing entries</li>
+          <li class="todo"><span></span>Stämma minutes</li>
+        </ul>
+      </article>
+
+      <article class="card io">
+        <div class="card-copy">
+          <h3>Never miss a date</h3>
+          <p>Continuous compliance checks and a deadline calendar you can add to your own, with ICS export.</p>
+        </div>
+        <div class="dates" aria-hidden="true">
+          <div><b>12 Nov</b><span>Moms Q3</span></div>
+          <div><b>12 Dec</b><span>Arbetsgivardeklaration</span></div>
+          <div><b>31 Dec</b><span>Year-end</span></div>
+        </div>
+      </article>
+
+      <article class="card io">
+        <div class="card-copy">
+          <h3>Made for the phone, too</h3>
+          <p>Snap a receipt with the camera at the till. The whole app works on the phone, with a tab bar and big touch targets.</p>
+        </div>
+        <div class="phone-mock" aria-hidden="true">
+          <div class="pm-notch"></div>
+          <div class="pm-card"><span class="pm-thumb"></span><div><b>Exempelgrossisten</b><small>3 450,00 &middot; booked</small></div><svg><use href="#check"/></svg></div>
+          <div class="pm-card"><span class="pm-thumb t2"></span><div><b>Exempelgrönt</b><small>1 248,00 &middot; booked</small></div><svg><use href="#check"/></svg></div>
+          <div class="pm-shutter"></div>
+        </div>
+      </article>
+
+      <article class="card c-wide io">
+        <div class="card-copy">
+          <h3>Events and catering, end to end</h3>
+          <p>Every event with its guests, a kitchen sheet that counts allergies and diets, a checklist with due dates, files in Google Drive, Luma kept in sync, and the profit of each job straight from the books.</p>
+        </div>
+        <div class="events" aria-hidden="true">
+          <div class="ev"><span class="ev-date"><b>12</b>DEC</span><div><b>Julbord for 40</b><small>38 / 40 guests &middot; 6 vegetarian &middot; 2 nut allergy</small></div><span class="ev-pill">+24 %</span></div>
+          <div class="ev"><span class="ev-date"><b>18</b>DEC</span><div><b>Cooking class: Indian street food</b><small>14 / 16 guests &middot; Luma synced</small></div><span class="ev-pill">+31 %</span></div>
+        </div>
+      </article>
+
+      <article class="card io">
+        <div class="card-copy">
+          <h3>A doctor for the books</h3>
+          <p>A full check-up, most serious first, each finding with its fix: double bookings, suppliers misnamed, and every reason the bank and the books differ.</p>
+        </div>
+        <div class="doctor" aria-hidden="true">
+          <div class="dx"><span class="sev s1"></span><span>Same purchase booked twice</span><b>Fix</b></div>
+          <div class="dx"><span class="sev s2"></span><span>Bank line without a verification</span><b>Fix</b></div>
+          <div class="dx ok"><span class="sev s3"></span><span>Hash chain intact</span><svg><use href="#check"/></svg></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ANY AI -->
+<section class="paper-2" id="ai">
+  <div class="wrap ai-grid">
+    <div class="orbit" aria-hidden="true">
+      <div class="core"><svg><use href="#logo"/></svg></div>
+      <div class="ring-o r1"><span>Claude</span><span>Gemini</span><span>Ollama</span></div>
+      <div class="ring-o r2"><span>ChatGPT</span><span>LM Studio</span><span>Codex</span><span>vMLX</span></div>
+    </div>
+    <div class="ai-copy">
+      <h2>Any AI. <span class="muted">Or none.</span></h2>
+      <p class="sub">Bring the model you trust. Pick one provider for chat and another for reading documents. If one is down, the next one answers. Run everything on a local model so nothing leaves your machine, or switch AI off and let rules and code do the work. With a cloud provider, the documents you send are handled under that provider's own terms.</p>
+      <div class="pills">
+        <span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Ollama</span><span>LM Studio</span><span>Codex</span><span>Any OpenAI-compatible endpoint</span><span class="pill-dark">No-AI mode</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="dark" id="trust">
+  <div class="gridlines" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Your books live on your own laptop or server. <span class="shine">Not on someone else's.</span></h2>
+      <p class="sub">The books are one database file and a folder of original documents, on a machine you own, reached from your laptop and phone over your own private network. A cloud backup copy and cloud AI are optional and your choice.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="status glass" aria-hidden="true">
+        <div class="status-top"><span class="dot ok"></span> verdibok &middot; server <span class="ver">v1.11</span></div>
+        <div class="srow"><span class="dot ok"></span>Hash chain<span>intact &middot; 1 284 verifications</span></div>
+        <div class="srow"><span class="dot ok"></span>Nightly backup<span>03:00 &middot; restore verified</span></div>
+        <div class="srow"><span class="dot ok"></span>Google Drive copy<span>synced</span></div>
+        <div class="srow"><span class="dot ok"></span>Self-update<span>tests passed &middot; live</span></div>
+        <div class="srow"><span class="dot ok"></span>Login<span>authenticator &middot; 2 devices</span></div>
+        <div class="srow"><span class="dot warn"></span>Review queue<span>2 receipts need you</span></div>
+      </div>
+      <div class="trust-list">
+        <div class="t-item"><h3>Private by design</h3><p>Reached only through your own encrypted network, with an authenticator login and a master recovery key.</p></div>
+        <div class="t-item"><h3>Tamper-evident</h3><p>Originals are stored read-only with a SHA-256 fingerprint. Posted entries are locked by the database and chained.</p></div>
+        <div class="t-item"><h3>Backed up, and proven</h3><p>Nightly backups with an off-site copy and a restore that is actually tested, not just hoped for.</p></div>
+        <div class="t-item"><h3>Careful updates</h3><p>New versions install themselves only after the full test suite passes, and roll back with an alert if anything fails.</p></div>
+        <div class="t-item"><h3>Scoped access</h3><p>Every laptop, script and AI client gets its own token with the least access it needs. Tokens can never send mail.</p></div>
+        <div class="t-item"><h3>Everything audited</h3><p>Every change, by you or by Eva, is written to an audit log you can read.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SWEDEN -->
+<section class="paper" id="sweden">
+  <div class="wrap sweden">
+    <div >
+      <h2>Bokföring som sköter sig själv.</h2>
+      <p class="sub">Verdibok was designed from the start around the rules a Swedish aktiebolag works under, down to the check digit. The company is still responsible for its own bookkeeping, and Verdibok is a tool that helps it get there.</p>
+      <div class="notice" role="note">
+        <svg aria-hidden="true"><use href="#info"/></svg>
+        <p><b>Please note.</b> Verdibok is software for managing your expenses and keeping your books. It is not an advisor, an accounting firm or a financial services company, and it does not give accounting, tax, legal or financial advice. You remain responsible for your books, VAT returns and annual report. For advice, talk to an authorised accountant or adviser.</p>
+      </div>
+    </div>
+    <div class="law">
+      <span>Bokföringslagen</span><span>BAS 2026</span><span>Mervärdesskattelagen</span><span>Aktiebolagslagen</span><span>K2 årsredovisning</span><span>SIE4</span><span>Bankgiro OCR</span><span>Swish</span><span>eSKD to Skatteverket</span><span>Periodiseringsfond</span><span>3:12 rules</span><span>Kontrollbalansräkning</span><span>Aktiebok</span><span>Arbetsgivaravgifter 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="dark contact" id="contact">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap contact-inner">
+    <svg class="contact-mark"><use href="#logo"/></svg>
+    <h2>Curious about Verdibok?</h2>
+    <p class="sub">Want to know more or see it working? Call, text, e-mail or find me on <a href="https://www.linkedin.com/in/liniker-seixas/" rel="noopener">LinkedIn</a>.</p>
+    <p class="contact-fine">If you get in touch, I use your contact details and what you tell me only to answer you, and never add them to a marketing list. See <a href="#legal">privacy</a> below.</p>
+    <a class="phone-big" href="tel:+46763121500"><svg><use href="#phone"/></svg>+46 76 312 15 00</a>
+    <div class="cta-row center">
+      <a class="btn btn-leaf" href="tel:+46763121500">Call</a>
+      <a class="btn btn-ghost" href="sms:+46763121500">Send a text</a>
+      <a class="btn btn-ghost" href="mailto:liniker.seixas.93@gmail.com?subject=Verdibok">Write an e-mail</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/liniker-seixas/" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-inner">
+    <a class="brand" href="#top"><svg class="brand-mark"><use href="#logo"/></svg><span>Verdibok</span></a>
+    <p>Bookkeeping on autopilot. Made in Sweden.</p>
+    <a href="tel:+46763121500">+46 76 312 15 00</a>
+  </div>
+  <div class="wrap legal" id="legal">
+    <div>
+      <h4>Who made it</h4>
+      <p>Verdibok was built by <a href="https://www.linkedin.com/in/liniker-seixas/" rel="noopener">Liniker Seixas</a> for Verdivore AB, where it keeps the books.</p>
+      <p>Liniker Seixas<br>Solna, Sweden<br><a href="mailto:liniker.seixas.93@gmail.com">liniker.seixas.93@gmail.com</a><br><a href="tel:+46763121500">+46 76 312 15 00</a><br><a href="https://www.linkedin.com/in/liniker-seixas/" rel="noopener">LinkedIn</a></p>
+    </div>
+    <div>
+      <h4>Privacy</h4>
+      <p>This page sets no cookies, uses no analytics or tracking and loads nothing from other sites.</p>
+      <p>It is hosted on GitHub Pages. To deliver the page, GitHub, Inc. processes technical data such as your IP address under its own privacy statement, and may handle it in the United States under the EU-US Data Privacy Framework.</p>
+      <p>If you call, text, e-mail or message me on LinkedIn, I, Liniker Seixas, am the controller of your contact details and what you tell me. I use them only to answer you, based on my legitimate interest in replying to people who contact me (GDPR article 6.1 f). LinkedIn also handles messages sent there, under its own privacy policy. I do not share or sell your details or use them for marketing, and I delete them when they are no longer needed to answer you, normally within 12 months.</p>
+      <p>You have the right to access, correct or erase your data, to restrict or object to its use, and to data portability. Write to <a href="mailto:liniker.seixas.93@gmail.com">liniker.seixas.93@gmail.com</a>. You can also complain to the Swedish Authority for Privacy Protection (Integritetsskyddsmyndigheten, IMY).</p>
+    </div>
+    <div>
+      <h4>Good to know</h4>
+      <p id="n1"><sup>1</sup> Measured in November 2026 on 35 real receipts, read with on-device OCR on the server Verdibok runs on, without an AI model. Results vary with the receipt and the machine.</p>
+      <p>Verdibok is a software tool for managing your expenses and keeping your books. It is not an advisor, an accounting firm or a financial services company, and nothing on this page or in the app is accounting, tax, legal or financial advice. The company remains responsible for its bookkeeping, VAT returns and annual report. Eva is an AI and does not give advice either.</p>
+      <p>Names of other products and services (such as Claude, ChatGPT, Gemini, Ollama, LM Studio, Codex, vMLX, Luma, Google Drive, Gmail, Swish, Bankgiro, BAS and SIE) may be trademarks of their owners and are used only to describe compatibility. No affiliation or endorsement is implied. Skatteverket and Bolagsverket are Swedish authorities and have not approved or endorsed Verdibok. All names, numbers and amounts in the examples on this page are fictional.</p>
+      <p>&copy; 2026 Liniker Seixas</p>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
