@@ -299,6 +299,11 @@
       entries.forEach((en) => { if (en.isIntersecting && desktop.matches) show(+en.target.dataset.i); });
     }, { rootMargin: "-46% 0px -46% 0px" });
     tsteps.forEach((t) => stepIo.observe(t));
+    /* on a phone each step's screen rises into its frame when it is reached */
+    const seenIo = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add("seen"); seenIo.unobserve(en.target); }
+    }), { threshold: 0.15 });
+    tsteps.forEach((t) => seenIo.observe(t));
   }
 
   /* ---------- scroll-linked: the frame settles as it arrives, the invoice e-mail scrolls inside the phone ---------- */
