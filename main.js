@@ -93,17 +93,8 @@
   };
   const rowHtml = ([, name]) => `<div class="l-grid l-row"><span><b class="acc">&nbsp;</b><small>${name}</small></span><span class="dr"></span><span class="cr"></span></div>`;
 
-  /* a field is found: its outline is traced on the receipt, with a short note beside it */
-  const find = (field, note) => {
-    const el = $(`[data-f="${field}"]`, rc);
-    el.classList.add("hit");
-    if (!note) return;
-    const r = rel(el), t = document.createElement("span");
-    t.className = "tag"; t.textContent = note;
-    t.style.left = r.x + r.w + 10 + "px"; t.style.top = r.y + r.h / 2 + "px";
-    tokens.appendChild(t);
-    requestAnimationFrame(() => t.classList.add("in"));
-  };
+  /* a field is found: its outline is traced on the receipt */
+  const find = (field) => $(`[data-f="${field}"]`, rc).classList.add("hit");
 
   /* an amount lifts off the receipt and flies along a curved trail into its ledger cell */
   const fly = (fromEl, toEl, text, dur = 820) => new Promise((done) => {
@@ -149,25 +140,6 @@
     }
   };
 
-  /* the inbox: the next file moves up to be read, and another arrives at the back of the line */
-  const queue = $("#queue"), files = [["t-img", "JPG", "kvitto_1203.jpg"], ["t-pdf", "PDF", "faktura_1002.pdf"], ["t-eml", "EML", "Order confirmation.eml"],
-    ["t-img", "HEIC", "IMG_4502.heic"], ["t-pdf", "PDF", "kvitto_parkering.pdf"]];
-  let nextFile = 0;
-  const nextInQueue = () => {
-    const first = $(".q", queue);
-    if (!first) return;
-    first.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-26px) scale(.94)" }], { duration: 420, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" })
-      .finished.then(() => {
-        first.remove();
-        const [cls, type, name] = files[nextFile++ % files.length];
-        const q = document.createElement("div");
-        q.className = "q"; q.innerHTML = `<b class="${cls}">${type}</b>${name}`;
-        queue.appendChild(q);
-        $$(".q", queue).forEach((el) => el.animate([{ transform: "translateY(40px)" }, { transform: "none" }], { duration: 480, easing: "cubic-bezier(.2,.8,.2,1)" }));
-        q.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 480, easing: "ease-out" });
-      });
-  };
-
   const reset = (d, ver) => {
     fillReceipt(d);
     lrows.innerHTML = d.rows.map(rowHtml).join("");
@@ -200,7 +172,6 @@
       const d = receipts[i % receipts.length], ver = "A-" + (142 + i), hash = i < 1 ? "#9f3a…" : hexOf(i + 3);
       reset(d, ver);
       orb.classList.add("busy");
-      if (i > 0) nextInQueue();
 
       /* it arrives */
       rc.animate([
@@ -214,8 +185,8 @@
       const beam = $(".scanbeam", rc);
       beam.classList.remove("go"); void beam.offsetWidth; beam.classList.add("go");
       await sleep(420); find("supplier");
-      await sleep(380); find("total", "found 3 times");
-      await sleep(340); find("vat", "adds up");
+      await sleep(380); find("total");
+      await sleep(340); find("vat");
       await sleep(300); find("date");
       await sleep(260);
       say(d.read);
@@ -248,7 +219,6 @@
       await sleep(3000);
 
       /* make way for the next */
-      $$(".tag", tokens).forEach((t) => t.classList.remove("in"));
       rc.animate([{ opacity: 1, transform: TILT }, { opacity: 0, transform: "translate(-30px, 50px) rotateY(14deg) rotateX(4deg) rotateZ(4deg)" }],
         { duration: 600, easing: "cubic-bezier(.6,0,.8,.4)", fill: "forwards" });
       $$(".l-row", lrows).forEach((r) => r.classList.remove("in"));
@@ -269,81 +239,103 @@
 
   if (reduce) showFinal(receipts[0]); else heroLoop();
 
-  /* ---------- autopilot story: the step in the middle of the screen drives the stage ---------- */
-  const steps = $$(".step"), panels = $$(".panel");
-  const activate = (n) => {
-    steps.forEach((s) => s.classList.toggle("active", s.dataset.step === String(n)));
-    panels.forEach((p) => p.classList.toggle("show", p.dataset.panel === String(n)));
+  /* ---------- headings rise out of a mask, word by word ---------- */
+  const splitWords = (el) => {
+    let wi = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.nodeValue.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const w = document.createElement("span"), inner = document.createElement("span");
+            w.className = "w"; inner.textContent = part; inner.style.setProperty("--wi", wi++);
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
+      });
+    };
+    walk(el);
   };
-  activate(0);
-  const stepIo = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) activate(en.target.dataset.step); });
-  }, { rootMargin: window.matchMedia("(max-width: 1020px)").matches ? "-68% 0px -28% 0px" : "-45% 0px -45% 0px" });
-  steps.forEach((s) => stepIo.observe(s));
+  $$("[data-split]").forEach(splitWords);
+  const h1 = $("h1.split");
+  if (h1) { h1.style.setProperty("--wd", "120ms"); setTimeout(() => h1.classList.add("in-view"), 80); }
+  $$("h2.split").forEach((el) => io.observe(el));
+  $$("[data-stagger]").forEach((g) => [...g.children].forEach((c, k) => c.style.setProperty("--i", k % 3)));
 
-  /* ---------- Eva conversation ---------- */
-  const body = $("#chat-body"), input = $("#chat-typing"), inputBox = $(".chat-input");
-  const placeholder = input.textContent;
-  const script = [
-    { me: "How much VAT do we owe for Q3?" },
-    { work: ["vat_report · period 2026-Q3", "cross-check · ledger vs boxes", "deadlines · next filing"] },
-    { eva: "You owe <b>18 420 kr</b> for Q3 (box 49): 46 050 kr output VAT minus 27 630 kr input VAT, checked twice against the ledger. It is due on <b>12 November</b>. Shall I prepare the eSKD file?" },
-    { me: "Ja tack. Och hur mycket kan vi dela ut i år?" },
-    { work: ["vat_eskd · 2026-Q3", "dividend_capacity · ABL 17:3", "tax_projection · year end"] },
-    { eva: "Klart, eSKD-filen ligger under Moms. Utdelningsutrymmet är <b>212 000 kr</b> enligt ABL 17:3, efter skatt och periodiseringsfond. Vill du se hur mycket som ryms inom 3:12-reglerna?" },
-  ];
-  const add = (cls, html) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; body.appendChild(d); while (body.children.length > 7) body.firstElementChild.remove(); return d; };
-  const typeInto = async (text) => {
-    inputBox.classList.add("typing");
-    input.textContent = "";
-    for (const ch of text) { input.textContent += ch; await sleep(28 + Math.random() * 40); }
-    await sleep(350);
-    input.textContent = placeholder;
-    inputBox.classList.remove("typing");
-  };
-  const chatOrb = $("#chat-orb");
-  const runChat = async () => {
-    for (;;) {
-      body.innerHTML = "";
-      for (const step of script) {
-        if (step.me) { await typeInto(step.me); add("msg me", step.me); await sleep(500); }
-        if (step.work) {
-          chatOrb.classList.add("busy");
-          const w = add("work", step.work.map((t) => `<div><span class="spinner"></span>${t}</div>`).join(""));
-          for (const row of $$("div", w)) { row.classList.add("in"); await sleep(650); row.querySelector(".spinner").outerHTML = check; }
-          await sleep(300);
-        }
-        if (step.eva) { chatOrb.classList.add("busy"); const t = add("msg eva dots", "<i></i><i></i><i></i>"); await sleep(900); t.className = "msg eva"; t.innerHTML = step.eva; chatOrb.classList.remove("busy"); await sleep(2600); }
-      }
-      await sleep(5000);
-    }
-  };
-  const chatStatic = () => {
-    script.forEach((s) => {
-      if (s.me) add("msg me", s.me);
-      if (s.work) add("work", s.work.map((t) => `<div class="in">${check}${t}</div>`).join(""));
-      if (s.eva) add("msg eva", s.eva);
-    });
-  };
-  if (reduce) chatStatic();
-  else {
-    const chatIo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { runChat(); chatIo.disconnect(); } }, { threshold: 0.35 });
-    chatIo.observe($("#chat"));
+  /* ---------- the real app: the step in the middle of the screen picks the screen ---------- */
+  const tour = $("#tour");
+  const desktop = matchMedia("(min-width: 1021px)");
+  const frame = $("#frame");
+  if (tour) {
+    const tsteps = $$(".tstep", tour), screens = $$(".screen", tour), pins = $$(".pin", tour), dots = $$(".tour-dots i", tour);
+    const box = $(".screens", tour), phone = $("#phone-shot");
+    let cur = -1;
+    const show = (n) => {
+      if (n === cur) return;
+      const back = cur !== -1 && n < cur;
+      const next = screens.find((s) => +s.dataset.i === n);
+      /* the new screen wipes in from below when moving on, from above when going back */
+      next.style.transition = "none";
+      box.classList.toggle("back", back);
+      void next.offsetWidth;
+      next.style.transition = "";
+      screens.forEach((s) => {
+        const i = +s.dataset.i;
+        if (i === n) { s.classList.remove("leaving"); s.classList.add("on"); }
+        else if (i === cur) { s.classList.remove("on"); s.classList.add("leaving"); setTimeout(() => s.classList.remove("leaving"), 950); }
+        else s.classList.remove("on", "leaving");
+      });
+      pins.forEach((p) => p.classList.toggle("on", +p.dataset.i === n));
+      dots.forEach((d, i) => d.classList.toggle("on", i === n));
+      tsteps.forEach((t) => { const i = +t.dataset.i; t.classList.toggle("active", i === n); t.classList.toggle("past", i < n); });
+      if (phone) phone.classList.toggle("on", n === 0);
+      cur = n;
+    };
+    show(0);
+    const stepIo = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting && desktop.matches) show(+en.target.dataset.i); });
+    }, { rootMargin: "-46% 0px -46% 0px" });
+    tsteps.forEach((t) => stepIo.observe(t));
   }
 
-  /* ---------- AI orbit ---------- */
-  const rings = [{ el: $(".r1"), speed: 0.00016 }, { el: $(".r2"), speed: -0.00011 }];
-  rings.forEach((r) => { r.spans = $$("span", r.el); });
-  const place = (now) => {
-    rings.forEach(({ el, spans, speed }) => {
-      const R = el.clientWidth / 2;
-      spans.forEach((sp, k) => {
-        const a = (k / spans.length) * Math.PI * 2 + (reduce ? 0 : now * speed) - Math.PI / 2 + (speed < 0 ? 0.6 : 0);
-        sp.style.transform = `translate(-50%, -50%) translate(${Math.cos(a) * R}px, ${Math.sin(a) * R}px)`;
-      });
-    });
-    if (!reduce) requestAnimationFrame(place);
+  /* ---------- scroll-linked: the frame settles as it arrives, the invoice e-mail scrolls inside the phone ---------- */
+  const inv = $("#invoices"), mail = $("#inv-mail"), device = $(".device"), devScreen = $(".device-screen");
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  let ticking = false;
+  const onFrame = () => {
+    ticking = false;
+    const vh = innerHeight;
+    if (frame && desktop.matches) {
+      const r = tour.getBoundingClientRect();
+      frame.style.setProperty("--tilt", clamp((r.top - vh * 0.12) / (vh * 0.75)).toFixed(3));
+    }
+    if (inv && mail && device) {
+      const r = inv.getBoundingClientRect();
+      const p = clamp((vh - r.top) / (r.height + vh));
+      const max = Math.max(0, mail.clientHeight - devScreen.clientHeight);
+      device.style.setProperty("--scroll", (clamp((p - 0.22) / 0.52) * max).toFixed(1));
+      device.style.setProperty("--turn", ((0.5 - p) * 1.1).toFixed(3));
+    }
   };
-  requestAnimationFrame(place);
-  if (reduce) window.addEventListener("resize", () => place(0));
+  if (!reduce) {
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } }, { passive: true });
+    window.addEventListener("resize", onFrame);
+    if (mail) mail.addEventListener("load", onFrame);
+    onFrame();
+  }
+
+  /* ---------- figures count up when they are seen ---------- */
+  const countIo = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    countIo.unobserve(en.target);
+    const el = en.target, to = +el.dataset.count;
+    if (reduce || !to) return;
+    const t0 = performance.now();
+    const tick = (now) => { const p = Math.min(1, (now - t0) / 1400); el.textContent = String(Math.round(to * easeIO(p))); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: 0.6 });
+  $$("[data-count]").forEach((el) => countIo.observe(el));
 })();
