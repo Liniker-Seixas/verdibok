@@ -7,7 +7,7 @@
 <meta name="description" content="Verdibok reads every receipt, books what it is sure of and asks about the rest. A custom bookkeeping app built by Liniker Seixas for a Swedish company, with Eva, an AI assistant for the books.">
 <meta name="theme-color" content="#0c1210">
 <meta property="og:title" content="Verdibok - the books keep themselves">
-<meta property="og:description" content="Receipts read in about half a second, a hash-chained BAS ledger, moms, invoices and year-end, and Eva, an AI assistant who answers in Swedish or English.">
+<meta property="og:description" content="Receipts read in about half a second, a hash-chained BAS ledger, moms, invoices, year-end and tax filing, and Eva, an AI assistant who answers in Swedish or English.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232f5d50'/%3E%3Cpath d='M11 19.5c6.4-2.4 13.2-1.7 19 2.8l1.2 25.2c-5.9-3.8-12.7-4.6-19.2-2.4z' fill='white'/%3E%3Cpath d='M53 19.5c-6.4-2.4-13.2-1.7-19 2.8l-1.2 25.2c5.9-3.8 12.7-4.6 19.2-2.4z' fill='white' fill-opacity='.74'/%3E%3Cpath d='M34.6 21.2c1.1-6.3 6-10.2 12.8-10.7.3 6.8-4.8 11.2-12.8 10.7z' fill='%23b8e0a0'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -155,6 +155,12 @@
         </li>
         <li class="tstep" data-i="4">
           <span class="tnum">05</span>
+          <h3>Ready to file, with a score</h3>
+          <p>One page says how ready the year is to file. Every gap says what was found, why it matters and how to fix it, with a link to the right place in the app and to Skatteverket or Bolagsverket, beside each deadline.</p>
+          <picture class="m-shot"><source srcset="assets/app/m-taxfiling-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/app/m-taxfiling-light.webp" alt="" width="780" height="1560" loading="lazy" decoding="async"></picture>
+        </li>
+        <li class="tstep" data-i="5">
+          <span class="tnum">06</span>
           <h3>Shaped around the business</h3>
           <p>Verdivore runs catering and events, so Verdibok has events too: guests, checklists and the profit of each job, straight from the books. Your app would be shaped around your work.</p>
           <picture class="m-shot"><source srcset="assets/app/m-events-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/app/m-events-light.webp" alt="" width="780" height="1560" loading="lazy" decoding="async"></picture>
@@ -169,16 +175,18 @@
             <picture class="screen" data-i="1"><source srcset="assets/app/review-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/app/review-light.webp" alt="A receipt beside the fields Verdibok read from it and the drafted verification" width="2000" height="1250" loading="lazy" decoding="async"></picture>
             <picture class="screen" data-i="2"><source srcset="assets/app/eva-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/app/eva-light.webp" alt="Ask Eva: a morning briefing listing what needs attention in the books" width="2000" height="1250" loading="lazy" decoding="async"></picture>
             <picture class="screen" data-i="3"><source srcset="assets/app/vat-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/app/vat-light.webp" alt="The VAT page with periods, a VAT return and its checks" width="2000" height="1250" loading="lazy" decoding="async"></picture>
-            <picture class="screen" data-i="4"><source srcset="assets/app/events-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/app/events-light.webp" alt="The events page with the next event, guests and revenue" width="2000" height="1250" loading="lazy" decoding="async"></picture>
+            <picture class="screen" data-i="4"><source srcset="assets/app/taxfiling-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/app/taxfiling-light.webp" alt="The tax filing page with a readiness score, the coming deadlines and each open item with how to fix it" width="2000" height="1250" loading="lazy" decoding="async"></picture>
+            <picture class="screen" data-i="5"><source srcset="assets/app/events-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/app/events-light.webp" alt="The events page with the next event, guests and revenue" width="2000" height="1250" loading="lazy" decoding="async"></picture>
             <span class="pin" data-i="0" style="--x:19.2%;--y:24.4%;--w:23.6%;--h:29%" aria-hidden="true"><b>Live from the ledger</b></span>
             <span class="pin" data-i="1" style="--x:58.2%;--y:10.2%;--w:38.6%;--h:53%" aria-hidden="true"><b>Every field read and checked</b></span>
             <span class="pin" data-i="2" style="--x:43.6%;--y:35.6%;--w:48.4%;--h:9.6%" aria-hidden="true"><b>Finds what does not add up</b></span>
             <span class="pin" data-i="3" style="--x:20.2%;--y:57.4%;--w:76%;--h:9%" aria-hidden="true"><b>Boxes from the BAS accounts</b></span>
-            <span class="pin" data-i="4" style="--x:19.4%;--y:19.4%;--w:77%;--h:19%" aria-hidden="true"><b>Every event, with its profit</b></span>
+            <span class="pin" data-i="4" style="--x:19.2%;--y:12.7%;--w:78.2%;--h:31.4%" aria-hidden="true"><b>A score, and every deadline</b></span>
+            <span class="pin" data-i="5" style="--x:19.4%;--y:19.4%;--w:77%;--h:19%" aria-hidden="true"><b>Every event, with its profit</b></span>
           </div>
         </div>
         <picture class="phone-shot" id="phone-shot"><source srcset="assets/app/phone-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/app/phone-light.webp" alt="The Verdibok overview on a phone" width="780" height="1688" loading="lazy" decoding="async"></picture>
-        <div class="tour-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <div class="tour-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
   </div>
@@ -214,16 +222,16 @@
       <h2 class="split" data-split>Software you can trust <span class="muted">with the books.</span></h2>
     </div>
     <div class="specs" data-stagger>
-      <div class="spec io"><b class="big"><span data-count="290">290</span>+</b><h3>Tests before every update</h3><p>New versions install themselves only after the full test suite passes, and roll back with an alert if anything fails.</p></div>
+      <div class="spec io"><b class="big"><span data-count="330">330</span>+</b><h3>Tests before every update</h3><p>New versions install themselves only after the full test suite passes, and roll back with an alert if anything fails.</p></div>
       <div class="spec io"><b class="big">1 file</b><h3>Books you own</h3><p>The books are one database file and a folder of originals, on a machine you own, reached over your own private network.</p></div>
       <div class="spec io"><b class="big"><span data-count="0">0</span> edits</b><h3>A ledger that cannot be rewritten</h3><p>Posted verifications are locked by the database and chained by hash. A correction is a full reversal, never an edit.</p></div>
       <div class="spec io"><b class="big">Any AI</b><h3>Or none at all</h3><p>Claude, ChatGPT, Gemini or a local model that keeps everything on the machine. The AI reads; code decides the accounts and the VAT.</p></div>
       <div class="spec io"><b class="big">2FA</b><h3>Private by design</h3><p>An authenticator login, a recovery key, scoped tokens for every laptop and AI client, and an audit log of every change.</p></div>
-      <div class="spec io"><b class="big">BAS 2026</b><h3>Made for Swedish law</h3><p>Bokföringslagen, moms, SIE4, Bankgiro OCR, K2 and year-end, down to the check digit.</p></div>
+      <div class="spec io"><b class="big">BAS 2026</b><h3>Made for Swedish law</h3><p>Bokföringslagen, moms, SIE4, Bankgiro OCR, K2, year-end and the INK2 deadlines, down to the check digit.</p></div>
     </div>
     <div class="notice io" role="note">
       <svg aria-hidden="true"><use href="#info"/></svg>
-      <p><b>Please note.</b> Verdibok is software for managing your expenses and keeping your books. It is not an advisor, an accounting firm or a financial services company, and it does not give accounting, tax, legal or financial advice. You remain responsible for your books, VAT returns and annual report. For advice, talk to an authorised accountant or adviser.</p>
+      <p><b>Please note.</b> Verdibok is software for managing your expenses and keeping your books. It is not an advisor, an accounting firm or a financial services company, and it does not give accounting, tax, legal or financial advice. You remain responsible for your books, VAT returns, tax return and annual report. For advice, talk to an authorised accountant or adviser.</p>
     </div>
   </div>
 </section>
@@ -271,7 +279,7 @@
     <div>
       <h4>Good to know</h4>
       <p id="n1"><sup>1</sup> Measured in November 2026 on 35 real receipts, read with on-device OCR on the server Verdibok runs on, without an AI model. Results vary with the receipt and the machine.</p>
-      <p>Verdibok is a software tool for managing your expenses and keeping your books. It is not an advisor, an accounting firm or a financial services company, and nothing on this page or in the app is accounting, tax, legal or financial advice. The company remains responsible for its bookkeeping, VAT returns and annual report. Eva is an AI and does not give advice either.</p>
+      <p>Verdibok is a software tool for managing your expenses and keeping your books. It is not an advisor, an accounting firm or a financial services company, and nothing on this page or in the app is accounting, tax, legal or financial advice. The company remains responsible for its bookkeeping, VAT returns, tax return and annual report. Eva is an AI and does not give advice either.</p>
       <p>Names of other products and services (such as Claude, ChatGPT, Gemini, Bankgiro, BAS and SIE) may be trademarks of their owners and are used only to describe compatibility. No affiliation or endorsement is implied. Skatteverket and Bolagsverket are Swedish authorities and have not approved or endorsed Verdibok. The animation and the screenshots of the app show a fictional company: all names, numbers and amounts in them are made up.</p>
       <p>&copy; 2026 Liniker Seixas</p>
     </div>
