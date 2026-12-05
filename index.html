@@ -67,8 +67,13 @@
       <p class="hero-fine">The animation shows fictional example data.</p>
     </div>
 
-    <div class="hero-stage" aria-label="Animation: a receipt is read and booked automatically" role="img">
-      <div class="receipt" id="receipt">
+    <div class="hero-stage" id="stage" aria-label="Animation: Eva reads a receipt, books it and chains the verification" role="img">
+      <div class="eva-float" id="eva-float" aria-hidden="true">
+        <span class="orb orb-hero busy" id="hero-orb"><i></i><i></i><i></i></span>
+        <p class="bubble" id="bubble">A new receipt. Reading it on this machine.</p>
+      </div>
+
+      <div class="receipt" id="receipt" aria-hidden="true">
         <div class="scanbeam"></div>
         <div class="r-head" data-f="supplier">Exempelgrönt AB</div>
         <div class="r-sub">Org.nr 55XXXX-XXXX &middot; Kassa 2</div>
@@ -81,9 +86,7 @@
         <div class="r-row r-small"><span>Kort</span><span>**** 4417</span></div>
       </div>
 
-      <div class="chips" id="chips" aria-hidden="true"></div>
-
-      <div class="ledger glass" id="ledger">
+      <div class="ledger glass" id="ledger" aria-hidden="true">
         <div class="l-top">
           <span class="l-title">Verification <b id="l-ver">A-142</b></span>
           <span class="l-status" id="l-status"><span class="spinner"></span> Reading</span>
@@ -92,9 +95,24 @@
         <div id="l-rows"></div>
         <div class="l-foot">
           <span class="conf"><span class="conf-bar"><i id="conf-fill"></i></span> <span id="conf-num">0.00</span> confidence</span>
-          <span class="hash" id="l-hash">#9f3a&hellip;</span>
+          <span class="hash" id="l-hash">#&middot;&middot;&middot;&middot;</span>
         </div>
       </div>
+
+      <div class="hchain" id="chain" aria-hidden="true">
+        <div class="hb"><b>A-140</b><span>#a4e2&hellip;</span></div>
+        <div class="hb"><b>A-141</b><span>#0d9b&hellip;</span></div>
+      </div>
+
+      <div class="queue" id="queue" aria-hidden="true">
+        <p>Inbox <span id="q-count">3 waiting</span></p>
+        <div class="q"><b class="t-pdf">PDF</b>faktura_grossist.pdf</div>
+        <div class="q"><b class="t-eml">EML</b>Kvitto från taxi.eml</div>
+        <div class="q"><b class="t-img">HEIC</b>IMG_4417.heic</div>
+      </div>
+
+      <svg class="fx" id="fx" aria-hidden="true"></svg>
+      <div class="tokens" id="tokens" aria-hidden="true"></div>
     </div>
   </div>
 
@@ -186,6 +204,7 @@
   <div class="aurora soft" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap eva-grid">
     <div class="eva-copy">
+      <span class="orb orb-xl" aria-hidden="true"><i></i><i></i><i></i></span>
       <h2>An AI assistant who never sleeps, <span class="shine">and shows her work.</span></h2>
       <p class="sub">Eva is an AI assistant for your books. Ask in English or Swedish: she works through the same tools as the app, cross-checks key numbers and logs every change she makes. Use the AI service you prefer or a model that runs on your own machine.</p>
       <ul class="ticks">
@@ -199,7 +218,7 @@
 
     <div class="chat glass" id="chat" aria-label="Example conversation with Eva">
       <div class="chat-top">
-        <span class="eva-avatar">E</span>
+        <span class="orb orb-chat" id="chat-orb" aria-hidden="true"><i></i><i></i><i></i></span>
         <div><b>Eva</b><small>AI assistant &middot; online</small></div>
       </div>
       <div class="chat-body" id="chat-body"></div>
